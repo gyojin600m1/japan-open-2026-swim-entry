@@ -358,8 +358,8 @@ function resLine(o){const k=o.p.k,lab=KN[k];
   let body;
   if(o.t)body=`<b>${esc(o.t)}</b>`+(o.rk?`<span>${k==='h'||k==='t'?'総合 ':''}<b style="font-size:12.5px">${o.rk}</b>位</span>`:(k==='h'?'<span class="m">順位は全組終了後</span>':''))+(o.pb?'<span class="pb">自己ベスト</span>':'');
   else if(o.note)body=`<b>${esc(o.note)}</b>`;
-  else body=(k==='b'||k==='f'?'<b style="font-family:inherit">進出</b>':'')+`<span class="m">${o.heat}組 ${o.lane}レーン${o.p.st?'':'・これから'}</span>`;
-  return `<div class="rs"><span class="k ${k}">${lab}</span>${body}${o.t||o.note?`<span class="m">${k==='h'||k==='t'?o.heat+'組':''}${o.lane}レーン</span>`:''}</div>`;}
+  else body=(k==='b'||k==='f'?'<b style="font-family:inherit">進出</b>':'')+`<span class="m">${o.heat}組 ${o.lane}コース${o.p.st?'':'・これから'}</span>`;
+  return `<div class="rs"><span class="k ${k}">${lab}</span>${body}${o.t||o.note?`<span class="m">${k==='h'||k==='t'?o.heat+'組':''}${o.lane}コース</span>`:''}</div>`;}
 function advNote(e){/* 予選が全組終わり、Ｂ決勝・決勝の組み合わせが出ているのに名前がない */
   if(!e.res||e.ev.tf)return '';const h=e.res.find(o=>o.p.k==='h');if(!h||!h.p.fin||e.res.some(o=>o.p.k==='b'||o.p.k==='f'))return '';
   const nb=PG[e.ev.rn.b],nf=PG[e.ev.rn.f];if(!(nf&&nf.n))return '';
@@ -481,7 +481,7 @@ function evBlock(ev){
 }
 function liveRow(o){const s=o.s;const top=o.p.k==='f'||((o.p.k==='h'||o.p.k==='t')&&o.rk&&o.rk<=10);
   return `<button type="button" class="entry-row ${s.fem?'female':'male'}" data-no="${s.no}"><div class="rank num${top?' top':''}">${o.rk||(o.note?'—':o.lane+'<small style="font-size:9px">L</small>')}</div>
-  <div style="min-width:0"><div class="entry-name">${esc(s.name)}${s.kg===1?' <span class="kg-tag">鹿児島</span>':''}</div><div class="entry-sub">${teamLine(s)}・${o.p.k==='h'||o.p.k==='t'?o.heat+'組':''}${o.lane}レーン</div></div>
+  <div style="min-width:0"><div class="entry-name">${esc(s.name)}${s.kg===1?' <span class="kg-tag">鹿児島</span>':''}</div><div class="entry-sub">${teamLine(s)}・${o.p.k==='h'||o.p.k==='t'?o.heat+'組':''}${o.lane}コース</div></div>
   <div class="entry-time"><div class="t num">${esc(o.t||o.note||'')}</div><div class="s">${o.pb?'<span class="pb">自己ベスト</span>':''}</div></div></button>`;}
 function liveEv(ev){if(!LV||!ev.rn)return '';
   const ps=[ev.rn.f,ev.rn.b,ev.rn.h].map(n=>PG[n]).filter(p=>p&&p.rows.length);if(!ps.length)return '';
