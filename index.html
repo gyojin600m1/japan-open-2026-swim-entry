@@ -480,7 +480,7 @@ function evBlock(ev){
   return h;
 }
 function liveRow(o){const s=o.s;const top=o.p.k==='f'||((o.p.k==='h'||o.p.k==='t')&&o.rk&&o.rk<=10);
-  return `<button type="button" class="entry-row ${s.fem?'female':'male'}" data-no="${s.no}"><div class="rank num${top?' top':''}">${o.rk||(o.note?'—':o.lane+'<small style="font-size:9px">L</small>')}</div>
+  return `<button type="button" class="entry-row ${s.fem?'female':'male'}" data-no="${s.no}"><div class="rank num${top?' top':''}">${o.rk||(o.note?'—':o.lane+'<small style="font-size:9px">ｺｰｽ</small>')}</div>
   <div style="min-width:0"><div class="entry-name">${esc(s.name)}${s.kg===1?' <span class="kg-tag">鹿児島</span>':''}</div><div class="entry-sub">${teamLine(s)}・${o.p.k==='h'||o.p.k==='t'?o.heat+'組':''}${o.lane}コース</div></div>
   <div class="entry-time"><div class="t num">${esc(o.t||o.note||'')}</div><div class="s">${o.pb?'<span class="pb">自己ベスト</span>':''}</div></div></button>`;}
 function liveEv(ev){if(!LV||!ev.rn)return '';
